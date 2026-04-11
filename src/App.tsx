@@ -1,4 +1,4 @@
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { ArrowLeft, Download, Plus, Printer, Upload } from "lucide-react";
 import { RoomEntry, AppState, createRoom, measurementToString } from "./types";
 import { RoomWizard } from "./components/RoomWizard";
@@ -42,7 +42,17 @@ export default function App() {
   const [editingRoom, setEditingRoom] = useState<RoomEntry | null>(null);
   const [isNew, setIsNew] = useState(false);
   const [showPrint, setShowPrint] = useState(false);
+  const [toast, setToast] = useState<{
+    message: string;
+    type: "success" | "error";
+  } | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (!toast) return;
+    const t = setTimeout(() => setToast(null), 3500);
+    return () => clearTimeout(t);
+  }, [toast]);
 
   const { rooms } = state;
   const completedRooms = rooms.filter(
@@ -82,7 +92,6 @@ export default function App() {
   }
 
   function handleDeleteRoom(id: string) {
-    if (!confirm("Delete this room entry?")) return;
     updateState({
       rooms: rooms.filter((r) => r.id !== id),
       activeRoomId: null,
@@ -119,12 +128,15 @@ export default function App() {
         const loaded = JSON.parse(evt.target?.result as string) as AppState;
         if (Array.isArray(loaded.rooms)) {
           updateState(loaded);
-          alert(`Loaded ${loaded.rooms.length} room(s) successfully.`);
+          setToast({
+            message: `Loaded ${loaded.rooms.length} room(s) successfully.`,
+            type: "success",
+          });
         } else {
-          alert("Invalid file format.");
+          setToast({ message: "Invalid file format.", type: "error" });
         }
       } catch {
-        alert("Could not parse JSON file.");
+        setToast({ message: "Could not parse JSON file.", type: "error" });
       }
     };
     reader.readAsText(file);
@@ -172,6 +184,25 @@ export default function App() {
       className="min-h-screen bg-theme-canvas text-theme-text"
       data-theme={theme}
     >
+      {toast && (
+        <div
+          role="status"
+          className={`fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-3 px-5 py-3 rounded-xl shadow-lg text-sm font-medium transition-all ${
+            toast.type === "success"
+              ? "bg-brand-500 text-white"
+              : "bg-red-600 text-white"
+          }`}
+        >
+          {toast.message}
+          <button
+            onClick={() => setToast(null)}
+            className="ml-1 opacity-75 hover:opacity-100 text-base leading-none"
+            aria-label="Dismiss"
+          >
+            ×
+          </button>
+        </div>
+      )}
       {/* Top nav */}
       <header className="bg-theme-panel border-b border-theme-border shadow-sm sticky top-0 z-10">
         <div className="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
