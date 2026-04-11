@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { RoomEntry, measurementToString } from "../types";
 import { Pencil, Trash2 } from "lucide-react";
 
@@ -9,6 +10,8 @@ interface RoomCardProps {
 }
 
 export function RoomCard({ room, index, onEdit, onDelete }: RoomCardProps) {
+  const [confirming, setConfirming] = useState(false);
+
   return (
     <div className="bg-theme-panel rounded-xl border border-theme-border shadow-sm hover:shadow-md transition-shadow overflow-hidden">
       <div className="flex items-center justify-between px-4 py-3 bg-theme-panelAlt border-b border-theme-border">
@@ -22,19 +25,40 @@ export function RoomCard({ room, index, onEdit, onDelete }: RoomCardProps) {
         </div>
         <div className="flex items-center gap-1">
           <button
+            type="button"
             onClick={onEdit}
             className="p-1.5 rounded-lg text-theme-muted hover:text-brand-300 hover:bg-theme-panel transition-colors"
             aria-label="Edit room"
           >
             <Pencil className="w-3.5 h-3.5" />
           </button>
-          <button
-            onClick={onDelete}
-            className="p-1.5 rounded-lg text-theme-muted hover:text-red-500 hover:bg-red-100 transition-colors"
-            aria-label="Delete room"
-          >
-            <Trash2 className="w-3.5 h-3.5" />
-          </button>
+          {confirming ? (
+            <span className="flex items-center gap-1">
+              <button
+                type="button"
+                onClick={onDelete}
+                className="px-2 py-0.5 rounded-md bg-red-600 text-white text-xs font-semibold hover:bg-red-700 transition-colors"
+              >
+                Delete
+              </button>
+              <button
+                type="button"
+                onClick={() => setConfirming(false)}
+                className="px-2 py-0.5 rounded-md border border-theme-border text-xs font-medium text-theme-muted hover:bg-theme-panel transition-colors"
+              >
+                Cancel
+              </button>
+            </span>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setConfirming(true)}
+              className="p-1.5 rounded-lg text-theme-muted hover:text-red-500 hover:bg-red-100 transition-colors"
+              aria-label="Delete room"
+            >
+              <Trash2 className="w-3.5 h-3.5" />
+            </button>
+          )}
         </div>
       </div>
 
