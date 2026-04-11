@@ -3,4 +3,3 @@
 conventional-changelog-conventionalcommits
 @semantic-release/changelog
 @semantic-release/github
-@semantic-release/git
