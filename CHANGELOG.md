@@ -1,3 +1,9 @@
+## [1.0.1](https://github.com/mattfirtion/blinds-measure/compare/v1.0.0...v1.0.1) (2026-04-11)
+
+### Bug Fixes
+
+* update base path for Vite configuration ([#14](https://github.com/mattfirtion/blinds-measure/issues/14)) ([d115eee](https://github.com/mattfirtion/blinds-measure/commit/d115eee65a6d94f487d455a0a529377dbb7c47ec)), closes [#13](https://github.com/mattfirtion/blinds-measure/issues/13)
+
 ## 1.0.0 (2026-04-11)
 
 ### Features
