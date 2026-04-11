@@ -79,11 +79,9 @@ jobs:
         id: semantic
         uses: cycjimmy/semantic-release-action@v6
         with:
-          unset_gha_env: ${{ github.event_name == 'pull_request' }}
-          ci: ${{ github.event_name == 'pull_request' && false || '' }}
+          dry_run: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
 
       - name: Release preview
         run: |
