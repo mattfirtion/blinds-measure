@@ -1,3 +1,9 @@
+## [2.0.2](https://github.com/mattfirtion/blinds-measure/compare/v2.0.1...v2.0.2) (2026-04-11)
+
+### Bug Fixes
+
+* restore theme picker functionality ([de95564](https://github.com/mattfirtion/blinds-measure/commit/de95564fb69191d86de35c263f6b75c089c1b863))
+
 ## [2.0.1](https://github.com/mattfirtion/blinds-measure/compare/v2.0.0...v2.0.1) (2026-04-11)
 
 ### Bug Fixes
