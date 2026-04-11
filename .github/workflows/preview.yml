@@ -1,0 +1,48 @@
+name: Preview → Pull Request
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
+
+permissions:
+  contents: write        # push to gh-pages branch
+  pull-requests: write   # post the preview URL comment
+
+concurrency:
+  group: pr-preview-${{ github.event.number }}
+  cancel-in-progress: true
+
+jobs:
+  deploy-preview:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        # Skip install on closed PRs — the preview-action will just clean up
+        if: github.event.action != 'closed'
+        run: npm install
+
+      - name: Build (preview base)
+        if: github.event.action != 'closed'
+        env:
+          # Matches the subfolder that pr-preview-action uses by default:
+          # https://<owner>.github.io/<repo>/pr-preview/pr-<number>/
+          VITE_BASE: /blinds-measure/pr-preview/pr-${{ github.event.number }}/
+        run: npm run build
+
+      - name: Deploy PR preview
+        uses: rossjrw/pr-preview-action@v1
+        with:
+          source-dir: dist
+          preview-branch: gh-pages
+          umbrella-dir: pr-preview
+          # Cleans up the preview subfolder automatically when the PR is closed/merged
+          action: auto
