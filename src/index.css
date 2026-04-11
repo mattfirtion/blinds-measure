@@ -1,16 +1,24 @@
 @import "tailwindcss";
 
+/* ─── Tailwind v4 theme ──────────────────────────────────────────────────── */
+
 @theme {
-  --color-brand-50: #f8f4ed;
-  --color-brand-100: #eee0c7;
-  --color-brand-200: #e0c79a;
-  --color-brand-300: #d1ad6c;
-  --color-brand-400: #c19754;
-  --color-brand-500: #b08a4a;
-  --color-brand-600: #9a793f;
-  --color-brand-700: #8d6e39;
-  --color-brand-800: #755a2f;
-  --color-brand-900: #5e4927;
+  --font-sans: "Avenir Next", "Avenir", system-ui, sans-serif;
+}
+
+/* @theme inline lets these tokens stay as live CSS var references so they
+   respond to [data-theme] changes at runtime instead of being baked in. */
+@theme inline {
+  --color-brand-50: var(--brand-50);
+  --color-brand-100: var(--brand-100);
+  --color-brand-200: var(--brand-200);
+  --color-brand-300: var(--brand-300);
+  --color-brand-400: var(--brand-400);
+  --color-brand-500: var(--brand-500);
+  --color-brand-600: var(--brand-600);
+  --color-brand-700: var(--brand-700);
+  --color-brand-800: var(--brand-800);
+  --color-brand-900: var(--brand-900);
 
   --color-theme-canvas: var(--theme-canvas);
   --color-theme-panel: var(--theme-panel);
@@ -20,26 +28,12 @@
   --color-theme-muted: var(--theme-muted);
 }
 
-:root {
-  --theme-canvas: #f3efe8;
-  --theme-panel: #e7e1d7;
-  --theme-panel-alt: #ede7de;
-  --theme-border: #d2c8b7;
-  --theme-text: #2e2a26;
-  --theme-muted: #6e675f;
+/* Print variant */
+@custom-variant print (@media print);
 
-  --brand-50: #f8f4ed;
-  --brand-100: #eee0c7;
-  --brand-200: #e0c79a;
-  --brand-300: #d1ad6c;
-  --brand-400: #c19754;
-  --brand-500: #b08a4a;
-  --brand-600: #9a793f;
-  --brand-700: #8d6e39;
-  --brand-800: #755a2f;
-  --brand-900: #5e4927;
-}
+/* ─── Per-theme CSS variables ────────────────────────────────────────────── */
 
+:root,
 [data-theme="limestone-brass"] {
   --theme-canvas: #f3efe8;
   --theme-panel: #e7e1d7;
@@ -120,17 +114,23 @@
   --brand-900: #553130;
 }
 
+/* ─── Base styles ────────────────────────────────────────────────────────── */
+
 @layer base {
-  * {
+  *,
+  *::before,
+  *::after {
     box-sizing: border-box;
   }
+
   body {
-    font-family: "Avenir Next", "Avenir", system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     background: var(--theme-canvas);
     color: var(--theme-text);
   }
 }
+
+/* ─── Print ──────────────────────────────────────────────────────────────── */
 
 @media print {
   @page {
@@ -142,11 +142,6 @@
     background: white !important;
   }
 
-  .print\:hidden {
-    display: none !important;
-  }
-
-  /* Ensure print summary fills the page */
   .print-summary {
     font-size: 11px;
   }

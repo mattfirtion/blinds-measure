@@ -5,7 +5,7 @@ export enum ThemePreset {
   InkRosewood = "ink-rosewood",
 }
 
-export const DEFAULT_THEME = ThemePreset.TaupeOlive;
+export const DEFAULT_THEME = ThemePreset.InkRosewood;
 
 export const THEME_LABELS: Record<ThemePreset, string> = {
   [ThemePreset.LimestoneBrass]: "Limestone + Brass",
