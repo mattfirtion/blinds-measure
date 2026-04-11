@@ -115,7 +115,7 @@ jobs:
     steps:
       - name: Deploy ${{ needs.release.outputs.new_release_git_tag }} to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
 
       - name: Summarize deployed version
         run: |
