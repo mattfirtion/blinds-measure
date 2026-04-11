@@ -1,3 +1,9 @@
+## [1.2.0](https://github.com/mattfirtion/blinds-measure/compare/v1.1.0...v1.2.0) (2026-04-11)
+
+### Features
+
+* **types:** add TypeScript definitions for CSS modules ([d2f56a7](https://github.com/mattfirtion/blinds-measure/commit/d2f56a71d6f05226312fa22fd5ee52db919f9b93))
+
 ## [1.1.0](https://github.com/mattfirtion/blinds-measure/compare/v1.0.2...v1.1.0) (2026-04-11)
 
 ### Features
