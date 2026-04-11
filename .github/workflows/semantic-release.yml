@@ -87,16 +87,21 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Read semantic-release plugin list
+        id: semantic-plugins
+        run: |
+          {
+            echo "plugins<<EOF"
+            cat .github/semantic-release-plugins.txt
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
+
       - name: Run semantic-release
         id: semantic
         uses: cycjimmy/semantic-release-action@v6
         with:
           dry_run: ${{ inputs.event_name == 'pull_request' }}
           unset_gha_env: ${{ inputs.event_name == 'pull_request' }}
-          extra_plugins: |
-            @semantic-release/commit-analyzer
-            @semantic-release/release-notes-generator
-            @semantic-release/changelog
-            @semantic-release/github
+          extra_plugins: ${{ steps.semantic-plugins.outputs.plugins }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
