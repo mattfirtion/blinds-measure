@@ -87,6 +87,7 @@ jobs:
         uses: cycjimmy/semantic-release-action@v6
         with:
           dry_run: true
+          unset_gha_env: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
