@@ -1,3 +1,13 @@
+## [2.0.0](https://github.com/mattfirtion/blinds-measure/compare/v1.2.0...v2.0.0) (2026-04-11)
+
+### ⚠ BREAKING CHANGES
+
+* **tailwind:** migrate to @tailwindcss/vite and update styles
+
+### Features
+
+* **tailwind:** migrate to @tailwindcss/vite and update styles ([1fb0d75](https://github.com/mattfirtion/blinds-measure/commit/1fb0d75a3153f1e6af407d548027fe9718feae6b))
+
 ## [1.2.0](https://github.com/mattfirtion/blinds-measure/compare/v1.1.0...v1.2.0) (2026-04-11)
 
 ### Features
