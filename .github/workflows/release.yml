@@ -42,7 +42,6 @@ jobs:
     runs-on: ubuntu-latest
     needs:
       - release
-      - summarize-release
     if: ${{ needs.release.result == 'success' && needs.release.outputs.new_release_published == 'true' }}
     steps:
       - name: Checkout
@@ -134,7 +133,7 @@ jobs:
     needs:
       - release
       - build
-      - upload-release-assets
+    if: ${{ needs.release.result == 'success' && needs.release.outputs.new_release_published == 'true' }}
     steps:
       - name: Deploy ${{ needs.release.outputs.new_release_git_tag }} to GitHub Pages
         id: deployment
