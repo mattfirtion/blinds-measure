@@ -73,19 +73,14 @@ jobs:
             git merge --no-ff origin/${{ inputs.head_ref }}
           fi
 
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v6
-        with:
-          version: 10
-
       - name: Setup Node
         uses: actions/setup-node@v6
         with:
           node-version-file: .nvmrc
-          cache: pnpm
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+          cache: npm
+          cache-dependency-path: |
+            .github/semantic-release-plugins.txt
+            .releaserc.json
 
       - name: Read semantic-release plugin list
         id: semantic-plugins
