@@ -1,4 +1,5 @@
 import { RoomEntry, measurementToString } from "../types";
+import { Pencil, Trash2 } from "lucide-react";
 
 interface RoomCardProps {
   room: RoomEntry;
@@ -25,30 +26,14 @@ export function RoomCard({ room, index, onEdit, onDelete }: RoomCardProps) {
             className="p-1.5 rounded-lg text-theme-muted hover:text-brand-300 hover:bg-theme-panel transition-colors"
             aria-label="Edit room"
           >
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-              <path
-                d="M9.5 2.5l2 2L4 12H2v-2L9.5 2.5z"
-                stroke="currentColor"
-                strokeWidth="1.3"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
+            <Pencil className="w-3.5 h-3.5" />
           </button>
           <button
             onClick={onDelete}
             className="p-1.5 rounded-lg text-theme-muted hover:text-red-500 hover:bg-red-100 transition-colors"
             aria-label="Delete room"
           >
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-              <path
-                d="M2 4h10M5 4V2.5h4V4M5.5 6.5v4M8.5 6.5v4M3 4l.5 7.5a1 1 0 001 .5h5a1 1 0 001-.5L11 4"
-                stroke="currentColor"
-                strokeWidth="1.3"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
+            <Trash2 className="w-3.5 h-3.5" />
           </button>
         </div>
       </div>

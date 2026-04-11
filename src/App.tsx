@@ -1,4 +1,5 @@
 import React, { useState, useRef } from "react";
+import { ArrowLeft, Download, Plus, Printer, Upload } from "lucide-react";
 import { RoomEntry, AppState, createRoom, measurementToString } from "./types";
 import { RoomWizard } from "./components/RoomWizard";
 import { RoomCard } from "./components/RoomCard";
@@ -144,13 +145,19 @@ export default function App() {
                 onClick={() => window.print()}
                 className="px-4 py-2 bg-brand-500 text-white rounded-lg text-sm font-semibold hover:bg-brand-600"
               >
-                🖨 Print
+                <span className="inline-flex items-center gap-2">
+                  <Printer className="w-4 h-4" />
+                  Print
+                </span>
               </button>
               <button
                 onClick={() => setShowPrint(false)}
                 className="px-4 py-2 border border-theme-border rounded-lg text-sm font-medium text-theme-text hover:bg-theme-panelAlt"
               >
-                ← Back
+                <span className="inline-flex items-center gap-2">
+                  <ArrowLeft className="w-4 h-4" />
+                  Back
+                </span>
               </button>
             </div>
           </div>
@@ -196,15 +203,7 @@ export default function App() {
               title="Import saved measurements"
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-theme-border text-xs font-medium text-theme-text hover:bg-theme-panelAlt transition-colors"
             >
-              <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
-                <path
-                  d="M6.5 9V2M3.5 6l3 3 3-3M2 11h9"
-                  stroke="currentColor"
-                  strokeWidth="1.4"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
+              <Upload className="w-3.5 h-3.5" />
               Import
             </button>
             {completedRooms.length > 0 && (
@@ -214,30 +213,14 @@ export default function App() {
                   title="Export measurements to JSON"
                   className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-theme-border text-xs font-medium text-theme-text hover:bg-theme-panelAlt transition-colors"
                 >
-                  <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
-                    <path
-                      d="M6.5 4V11M3.5 7l3-3 3 3M2 2h9"
-                      stroke="currentColor"
-                      strokeWidth="1.4"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
+                  <Download className="w-3.5 h-3.5" />
                   Export
                 </button>
                 <button
                   onClick={() => setShowPrint(true)}
                   className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-500 text-white text-xs font-semibold hover:bg-brand-600 transition-colors"
                 >
-                  <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
-                    <path
-                      d="M3 4V1h7v3M3 9H1V5h11v4h-2M3 7h7v5H3V7z"
-                      stroke="currentColor"
-                      strokeWidth="1.3"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
+                  <Printer className="w-3.5 h-3.5" />
                   Print Summary
                 </button>
               </>
@@ -359,14 +342,7 @@ export default function App() {
               className="w-8 h-8 rounded-full bg-theme-panelAlt flex items-center justify-center
                             group-hover:bg-theme-panel transition-colors"
             >
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                <path
-                  d="M8 3v10M3 8h10"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                />
-              </svg>
+              <Plus className="w-4 h-4" />
             </div>
             Add{completedRooms.length > 0 ? " Another" : " a"} Room
           </button>
