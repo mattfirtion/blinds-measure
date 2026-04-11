@@ -12,12 +12,12 @@
   --color-brand-800: #755a2f;
   --color-brand-900: #5e4927;
 
-  --color-theme-canvas: #f3efe8;
-  --color-theme-panel: #e7e1d7;
-  --color-theme-panel-alt: #ede7de;
-  --color-theme-border: #d2c8b7;
-  --color-theme-text: #2e2a26;
-  --color-theme-muted: #6e675f;
+  --color-theme-canvas: var(--theme-canvas);
+  --color-theme-panel: var(--theme-panel);
+  --color-theme-panel-alt: var(--theme-panel-alt);
+  --color-theme-border: var(--theme-border);
+  --color-theme-text: var(--theme-text);
+  --color-theme-muted: var(--theme-muted);
 }
 
 :root {
