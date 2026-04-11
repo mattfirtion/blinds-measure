@@ -1,0 +1,102 @@
+name: Semantic Release Shared
+
+on:
+  workflow_call:
+    inputs:
+      event_name:
+        required: true
+        type: string
+      checkout_ref:
+        required: false
+        type: string
+        default: ""
+      base_ref:
+        required: false
+        type: string
+        default: ""
+      head_ref:
+        required: false
+        type: string
+        default: ""
+      merge_message:
+        required: false
+        type: string
+        default: ""
+    outputs:
+      new_release_published:
+        description: "Whether a new release was published"
+        value: ${{ jobs.semantic-release.outputs.new_release_published }}
+      new_release_version:
+        description: "New release version"
+        value: ${{ jobs.semantic-release.outputs.new_release_version }}
+      new_release_git_tag:
+        description: "New release git tag"
+        value: ${{ jobs.semantic-release.outputs.new_release_git_tag }}
+
+jobs:
+  semantic-release:
+    runs-on: ubuntu-latest
+    outputs:
+      new_release_published: ${{ steps.semantic.outputs.new_release_published }}
+      new_release_version: ${{ steps.semantic.outputs.new_release_version }}
+      new_release_git_tag: ${{ steps.semantic.outputs.new_release_git_tag }}
+    steps:
+      - name: Checkout
+        if: ${{ inputs.checkout_ref == '' }}
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Checkout ref
+        if: ${{ inputs.checkout_ref != '' }}
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          ref: ${{ inputs.checkout_ref }}
+
+      - name: Fetch PR branch
+        if: ${{ inputs.base_ref != '' && inputs.head_ref != '' }}
+        run: git fetch origin ${{ inputs.head_ref }}
+
+      - name: Create local base branch
+        if: ${{ inputs.base_ref != '' && inputs.head_ref != '' }}
+        run: git checkout -B ${{ inputs.base_ref }} origin/${{ inputs.base_ref }}
+
+      - name: Temporarily merge PR branch into base
+        if: ${{ inputs.base_ref != '' && inputs.head_ref != '' }}
+        run: |
+          git config --global user.name github-actions
+          git config --global user.email github-actions@github.com
+          if [ -n "${{ inputs.merge_message }}" ]; then
+            git merge --no-ff origin/${{ inputs.head_ref }} --message "${{ inputs.merge_message }}"
+          else
+            git merge --no-ff origin/${{ inputs.head_ref }}
+          fi
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          version: 10
+
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Run semantic-release
+        id: semantic
+        uses: cycjimmy/semantic-release-action@v6
+        with:
+          dry_run: ${{ inputs.event_name == 'pull_request' }}
+          unset_gha_env: ${{ inputs.event_name == 'pull_request' }}
+          extra_plugins: |
+            @semantic-release/commit-analyzer
+            @semantic-release/release-notes-generator
+            @semantic-release/changelog
+            @semantic-release/github
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

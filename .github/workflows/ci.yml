@@ -45,45 +45,11 @@ jobs:
           if-no-files-found: error
 
   release-dry-run:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v6
-        with:
-          fetch-depth: 0
-          ref: ${{ github.event.pull_request.base.ref }}
-
-      - name: Fetch PR branch
-        run: git fetch origin ${{ github.event.pull_request.head.ref }}
-
-      - name: Create local base branch
-        run: git checkout -B ${{ github.event.pull_request.base.ref }} origin/${{ github.event.pull_request.base.ref }}
-
-      - name: Temporarily merge PR branch into base
-        run: |
-          git config --global user.name github-actions
-          git config --global user.email github-actions@github.com
-          git merge --no-ff origin/${{ github.event.pull_request.head.ref }} --message "${{ github.event.pull_request.title }}"
-
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v6
-        with:
-          version: 10
-
-      - name: Setup Node
-        uses: actions/setup-node@v6
-        with:
-          node-version-file: .nvmrc
-          cache: pnpm
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-
-      - name: Semantic Release
-        id: semantic
-        uses: cycjimmy/semantic-release-action@v6
-        with:
-          dry_run: true
-          unset_gha_env: true
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    uses: ./.github/workflows/semantic-release.yml
+    with:
+      event_name: ${{ github.event_name }}
+      checkout_ref: ${{ github.event.pull_request.base.ref }}
+      base_ref: ${{ github.event.pull_request.base.ref }}
+      head_ref: ${{ github.event.pull_request.head.ref }}
+      merge_message: ${{ github.event.pull_request.title }}
+    secrets: inherit
