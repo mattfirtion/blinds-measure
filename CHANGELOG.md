@@ -1,3 +1,9 @@
+## [2.0.1](https://github.com/mattfirtion/blinds-measure/compare/v2.0.0...v2.0.1) (2026-04-11)
+
+### Bug Fixes
+
+* **ci:** add checkout step to upload-release-assets job ([a3fa40b](https://github.com/mattfirtion/blinds-measure/commit/a3fa40b360574697ed0b19240fe7eaaf7f6e6914))
+
 ## [2.0.0](https://github.com/mattfirtion/blinds-measure/compare/v1.2.0...v2.0.0) (2026-04-11)
 
 ### ⚠ BREAKING CHANGES
