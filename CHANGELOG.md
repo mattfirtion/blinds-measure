@@ -1,3 +1,13 @@
+## [3.0.0](https://github.com/mattfirtion/blinds-measure/compare/v2.0.2...v3.0.0) (2026-04-11)
+
+### ⚠ BREAKING CHANGES
+
+* **theme:** update default theme and improve CSS variables
+
+### Features
+
+* **theme:** update default theme and improve CSS variables ([ca25694](https://github.com/mattfirtion/blinds-measure/commit/ca25694128f1401b203dbb7fe14d38025b3575b5))
+
 ## [2.0.2](https://github.com/mattfirtion/blinds-measure/compare/v2.0.1...v2.0.2) (2026-04-11)
 
 ### Bug Fixes
