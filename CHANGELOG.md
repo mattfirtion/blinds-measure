@@ -1,3 +1,9 @@
+## [3.0.1](https://github.com/mattfirtion/blinds-measure/compare/v3.0.0...v3.0.1) (2026-04-11)
+
+### Bug Fixes
+
+* **release:** remove unnecessary job dependencies ([eef0eda](https://github.com/mattfirtion/blinds-measure/commit/eef0eda6ad583c4abfcb332280a5ea532b8f0205))
+
 ## [3.0.0](https://github.com/mattfirtion/blinds-measure/compare/v2.0.2...v3.0.0) (2026-04-11)
 
 ### ⚠ BREAKING CHANGES
