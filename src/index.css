@@ -2,13 +2,115 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --theme-canvas: #f3efe8;
+  --theme-panel: #e7e1d7;
+  --theme-panel-alt: #ede7de;
+  --theme-border: #d2c8b7;
+  --theme-text: #2e2a26;
+  --theme-muted: #6e675f;
+
+  --brand-50: #f8f4ed;
+  --brand-100: #eee0c7;
+  --brand-200: #e0c79a;
+  --brand-300: #d1ad6c;
+  --brand-400: #c19754;
+  --brand-500: #b08a4a;
+  --brand-600: #9a793f;
+  --brand-700: #8d6e39;
+  --brand-800: #755a2f;
+  --brand-900: #5e4927;
+}
+
+[data-theme="limestone-brass"] {
+  --theme-canvas: #f3efe8;
+  --theme-panel: #e7e1d7;
+  --theme-panel-alt: #ede7de;
+  --theme-border: #d2c8b7;
+  --theme-text: #2e2a26;
+  --theme-muted: #6e675f;
+
+  --brand-50: #f8f4ed;
+  --brand-100: #eee0c7;
+  --brand-200: #e0c79a;
+  --brand-300: #d1ad6c;
+  --brand-400: #c19754;
+  --brand-500: #b08a4a;
+  --brand-600: #9a793f;
+  --brand-700: #8d6e39;
+  --brand-800: #755a2f;
+  --brand-900: #5e4927;
+}
+
+[data-theme="charcoal-terracotta"] {
+  --theme-canvas: #2a2927;
+  --theme-panel: #363431;
+  --theme-panel-alt: #3f3c39;
+  --theme-border: #55504a;
+  --theme-text: #f4efe7;
+  --theme-muted: #d5c8b7;
+
+  --brand-50: #f8eeea;
+  --brand-100: #f1d4ca;
+  --brand-200: #e2b09f;
+  --brand-300: #d58f79;
+  --brand-400: #c8785f;
+  --brand-500: #b7684c;
+  --brand-600: #a55a41;
+  --brand-700: #944f37;
+  --brand-800: #7a422f;
+  --brand-900: #603426;
+}
+
+[data-theme="taupe-olive"] {
+  --theme-canvas: #e9e3d8;
+  --theme-panel: #dcd4c5;
+  --theme-panel-alt: #e3dccc;
+  --theme-border: #b9b09f;
+  --theme-text: #2f332e;
+  --theme-muted: #5f6658;
+
+  --brand-50: #eef1e8;
+  --brand-100: #dce3cf;
+  --brand-200: #bcc9a9;
+  --brand-300: #9aae84;
+  --brand-400: #829466;
+  --brand-500: #6e7b58;
+  --brand-600: #616d4d;
+  --brand-700: #566144;
+  --brand-800: #495238;
+  --brand-900: #3c432f;
+}
+
+[data-theme="ink-rosewood"] {
+  --theme-canvas: #1b1c20;
+  --theme-panel: #252730;
+  --theme-panel-alt: #2d303a;
+  --theme-border: #3e4250;
+  --theme-text: #f3f0ec;
+  --theme-muted: #c7c0b9;
+
+  --brand-50: #f7ecec;
+  --brand-100: #eccfce;
+  --brand-200: #d9a7a4;
+  --brand-300: #c47f7b;
+  --brand-400: #ab6864;
+  --brand-500: #9a5b58;
+  --brand-600: #8a514e;
+  --brand-700: #7b4745;
+  --brand-800: #673c3a;
+  --brand-900: #553130;
+}
+
 @layer base {
   * {
     box-sizing: border-box;
   }
   body {
-    font-family: 'Inter', system-ui, sans-serif;
+    font-family: "Avenir Next", "Avenir", system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
+    background: var(--theme-canvas);
+    color: var(--theme-text);
   }
 }
 

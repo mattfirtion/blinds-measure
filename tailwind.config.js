@@ -1,32 +1,37 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: [
-    "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}",
-  ],
+  content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
   theme: {
     extend: {
       colors: {
         brand: {
-          50:  '#f0f7ff',
-          100: '#e0efff',
-          200: '#b9d9ff',
-          300: '#7bbcff',
-          400: '#3b9bff',
-          500: '#0d7cf2',
-          600: '#005fcf',
-          700: '#004ba8',
-          800: '#003f8a',
-          900: '#003272',
+          50: "var(--brand-50)",
+          100: "var(--brand-100)",
+          200: "var(--brand-200)",
+          300: "var(--brand-300)",
+          400: "var(--brand-400)",
+          500: "var(--brand-500)",
+          600: "var(--brand-600)",
+          700: "var(--brand-700)",
+          800: "var(--brand-800)",
+          900: "var(--brand-900)",
+        },
+        theme: {
+          canvas: "var(--theme-canvas)",
+          panel: "var(--theme-panel)",
+          panelAlt: "var(--theme-panel-alt)",
+          border: "var(--theme-border)",
+          text: "var(--theme-text)",
+          muted: "var(--theme-muted)",
         },
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
+        sans: ["Avenir Next", "Avenir", "system-ui", "sans-serif"],
       },
       screens: {
-        print: { raw: 'print' },
+        print: { raw: "print" },
       },
     },
   },
   plugins: [],
-}
+};
