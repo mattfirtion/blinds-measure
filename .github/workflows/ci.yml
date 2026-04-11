@@ -53,3 +53,16 @@ jobs:
       head_ref: ${{ github.event.pull_request.head.ref }}
       merge_message: ${{ github.event.pull_request.title }}
     secrets: inherit
+
+  summarize-release-dry-run:
+    name: Summarize release dry run
+    runs-on: ubuntu-latest
+    needs: release-dry-run
+    if: always()
+    steps:
+      - name: Summarize release decision
+        run: |
+          echo "## Release Dry Run Result" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Would publish on merge: ${{ needs.release-dry-run.outputs.new_release_published || 'false' }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Next version (if released): ${{ needs.release-dry-run.outputs.new_release_version || 'none' }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Next git tag (if released): ${{ needs.release-dry-run.outputs.new_release_git_tag || 'none' }}" >> "$GITHUB_STEP_SUMMARY"
