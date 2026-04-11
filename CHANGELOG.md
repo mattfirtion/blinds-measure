@@ -1,3 +1,9 @@
+## [1.0.2](https://github.com/mattfirtion/blinds-measure/compare/v1.0.1...v1.0.2) (2026-04-11)
+
+### Bug Fixes
+
+* **ci:** skip deploy when semantic-release publishes no release ([#20](https://github.com/mattfirtion/blinds-measure/issues/20)) ([f2639b5](https://github.com/mattfirtion/blinds-measure/commit/f2639b5e33f6dfe935968ecf4ee4246928139f0e))
+
 ## [1.0.1](https://github.com/mattfirtion/blinds-measure/compare/v1.0.0...v1.0.1) (2026-04-11)
 
 ### Bug Fixes
