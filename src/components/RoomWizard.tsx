@@ -6,6 +6,7 @@ import {
   computeFinalInsideMeasurements,
   measurementToString,
 } from "../types";
+import { Check, X } from "lucide-react";
 import { MountTypeSelector } from "./MountTypeSelector";
 import { InsideMountForm } from "./InsideMountForm";
 import { OutsideMountForm } from "./OutsideMountForm";
@@ -90,14 +91,7 @@ export function RoomWizard({
             className="text-brand-100 hover:text-white transition-colors p-1 rounded-lg hover:bg-brand-700"
             aria-label="Cancel"
           >
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-              <path
-                d="M5 5l10 10M15 5L5 15"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-              />
-            </svg>
+            <X className="w-5 h-5" />
           </button>
         </div>
 
@@ -121,19 +115,7 @@ export function RoomWizard({
                         : "bg-brand-700 text-brand-300"
                   }`}
                 >
-                  {step > s ? (
-                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-                      <path
-                        d="M2 6l3 3 5-5"
-                        stroke="currentColor"
-                        strokeWidth="1.8"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  ) : (
-                    s
-                  )}
+                  {step > s ? <Check className="w-3.5 h-3.5" /> : s}
                 </div>
                 <span
                   className={`text-xs font-medium hidden sm:block ${step === s ? "text-white" : "text-brand-200"}`}
