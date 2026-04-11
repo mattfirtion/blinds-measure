@@ -18,8 +18,13 @@ concurrency:
 
 jobs:
   release:
+    name: Determine release version
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
+    outputs:
+      new_release_published: ${{ steps.semantic.outputs.new_release_published }}
+      new_release_version: ${{ steps.semantic.outputs.new_release_version }}
+      new_release_git_tag: ${{ steps.semantic.outputs.new_release_git_tag }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -41,17 +46,34 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Run semantic-release
+        id: semantic
         uses: cycjimmy/semantic-release-action@v4
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Summarize release decision
+        run: |
+          echo "## Release Result" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Published: ${{ steps.semantic.outputs.new_release_published }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Version: ${{ steps.semantic.outputs.new_release_version || 'none' }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Git tag: ${{ steps.semantic.outputs.new_release_git_tag || 'none' }}" >> "$GITHUB_STEP_SUMMARY"
+
   build:
+    name: Build release ${{ needs.release.outputs.new_release_git_tag }}
     runs-on: ubuntu-latest
     needs: release
-    if: ${{ always() && (needs.release.result == 'success' || needs.release.result == 'skipped') }}
+    if: ${{ needs.release.result == 'success' && needs.release.outputs.new_release_published == 'true' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ needs.release.outputs.new_release_git_tag }}
+
+      - name: Verify release ref
+        run: |
+          echo "Checked out tag: $(git describe --tags --exact-match)"
+          echo "Commit: $(git rev-parse HEAD)"
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
@@ -75,13 +97,29 @@ jobs:
         with:
           path: dist
 
+      - name: Summarize build version
+        run: |
+          echo "## Build Result" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Built version: ${{ needs.release.outputs.new_release_version }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Built from tag: ${{ needs.release.outputs.new_release_git_tag }}" >> "$GITHUB_STEP_SUMMARY"
+
   deploy:
+    name: Deploy release ${{ needs.release.outputs.new_release_git_tag }}
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
-    needs: build
+    needs:
+      - release
+      - build
     steps:
-      - name: Deploy to GitHub Pages
+      - name: Deploy ${{ needs.release.outputs.new_release_git_tag }} to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Summarize deployed version
+        run: |
+          echo "## Deploy Result" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Deployed version: ${{ needs.release.outputs.new_release_version }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Deployed tag: ${{ needs.release.outputs.new_release_git_tag }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "- URL: ${{ steps.deployment.outputs.page_url }}" >> "$GITHUB_STEP_SUMMARY"

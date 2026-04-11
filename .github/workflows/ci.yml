@@ -54,8 +54,15 @@ jobs:
         uses: actions/checkout@v5
         with:
           fetch-depth: 0
+          ref: ${{ github.event.pull_request.base.ref }}
 
-      - name: Temporarily merge PR branch
+      - name: Fetch PR branch
+        run: git fetch origin ${{ github.event.pull_request.head.ref }}
+
+      - name: Create local base branch
+        run: git checkout -B ${{ github.event.pull_request.base.ref }} origin/${{ github.event.pull_request.base.ref }}
+
+      - name: Temporarily merge PR branch into base
         run: |
           git config --global user.name github-actions
           git config --global user.email github-actions@github.com
@@ -80,6 +87,7 @@ jobs:
         uses: cycjimmy/semantic-release-action@v6
         with:
           dry_run: true
+          unset_gha_env: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
