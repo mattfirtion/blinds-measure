@@ -1,3 +1,13 @@
+## [1.1.0](https://github.com/mattfirtion/blinds-measure/compare/v1.0.2...v1.1.0) (2026-04-11)
+
+### Features
+
+* **ui:** update icons in App, RoomCard, and RoomWizard components ([ddedd6a](https://github.com/mattfirtion/blinds-measure/commit/ddedd6af76e9d805353adec229c902cf08ed3377))
+
+### Bug Fixes
+
+* **theme:** update default theme to TaupeOlive ([5c691b8](https://github.com/mattfirtion/blinds-measure/commit/5c691b8950aaae964373e59876ac9c7e41ed358d))
+
 ## [1.0.2](https://github.com/mattfirtion/blinds-measure/compare/v1.0.1...v1.0.2) (2026-04-11)
 
 ### Bug Fixes
