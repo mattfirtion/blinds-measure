@@ -21,16 +21,16 @@ user-invocable: true
 
 ## Tooling Rules
 
-- Use MCP GitHub tools for GitHub API operations.
-- Do not use `gh` CLI for creating PRs, enabling auto-merge, reading/updating issues, or checking PR status.
+- Use `gh` CLI for GitHub API operations.
+- Prefer `gh` for creating PRs, enabling auto-merge, reading/updating issues, and checking PR status.
 - Use local git/terminal only for repository-local operations (branching, syncing with origin, committing, pushing, tests/build).
-- If an MCP capability is unavailable, explicitly report the blocker and ask for direction before falling back.
+- If `gh` cannot perform a required action, explicitly report the blocker and ask for direction before MCP fallback.
 
 ## Procedure
 
 1. Resolve issue context.
 
-- Fetch the issue details (title, body, acceptance criteria, labels, state) using MCP issue tools.
+- Fetch the issue details (title, body, acceptance criteria, labels, state) using `gh` issue commands.
 - Extract requirements and non-goals.
 - If requirements are unclear, ask focused clarifying questions before coding.
 
@@ -63,12 +63,12 @@ user-invocable: true
 6. Push and open PR.
 
 - Push branch with upstream.
-- Create PR targeting the repository default branch using MCP pull request tools.
+- Create PR targeting the repository default branch using `gh pr create`.
 - Include concise summary, testing notes, and issue closing line.
 
 7. Enable auto-merge unless user says otherwise.
 
-- Set auto-merge on the PR (default strategy: squash) using MCP pull request tools.
+- Set auto-merge on the PR (default strategy: squash) using `gh pr merge --auto --squash`.
 - If branch protection/checks block immediate merge, keep auto-merge queued.
 
 8. Report outcome.
